@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>靜態網站編輯器（純前端）</title>
+    <style>
+      :root { color-scheme: light dark; }
+      body { margin: 0; font-family: system-ui, -apple-system, Segoe UI, Roboto, Noto Sans, sans-serif; }
+      .layout { display: grid; grid-template-columns: 340px 1fr; height: 100vh; }
+      .sidebar { padding: 14px; border-right: 1px solid #3335; overflow: auto; }
+      .section { margin-bottom: 16px; }
+      .section h3 { margin: 0 0 8px; font-size: 14px; opacity: .8; }
+      .row { display: flex; gap: 8px; align-items: center; margin-bottom: 8px; }
+      input[type="file"], select, button, textarea, input[type="text"] { width: 100%; box-sizing: border-box; }
+      button { padding: 8px 10px; border-radius: 8px; border: 1px solid #444; background: #2b6; color: #fff; cursor: pointer; }
+      button.secondary { background: #555; }
+      button:disabled { opacity: .6; cursor: not-allowed; }
+      .muted { opacity: .7; font-size: 12px; }
+      .preview { position: relative; }
+      iframe { width: 100%; height: 100%; border: 0; background: #111; }
+      .kv { display: grid; grid-template-columns: 88px 1fr; gap: 6px 8px; align-items: center; font-size: 12px; }
+      .kv .key { opacity: .7; }
+    </style>
+  </head>
+  <body>
+    <div class="layout">
+      <aside class="sidebar">
+        <div class="section">
+          <h3>載入網站</h3>
+          <div class="row">
+            <input id="zipInput" type="file" accept=".zip" />
+          </div>
+          <div class="row">
+            <select id="entrySelect"></select>
+          </div>
+          <div class="row">
+            <button id="loadBtn">載入預覽</button>
+            <button id="clearBtn" class="secondary">清空</button>
+          </div>
+          <div class="muted">上傳網站 .zip，選擇入口 HTML（預設 index.html）</div>
+        </div>
+
+        <div class="section">
+          <h3>編輯</h3>
+          <div class="row">
+            <button id="toggleEditBtn" disabled>啟用編輯</button>
+          </div>
+          <div class="kv" style="margin-bottom:10px">
+            <div class="key">標籤</div>
+            <div id="selTag">—</div>
+            <div class="key">id</div>
+            <div id="selId">—</div>
+            <div class="key">src</div>
+            <div id="selSrc" class="muted" style="word-break: break-all;">—</div>
+            <div class="key">所在頁面</div>
+            <div id="selPage" class="muted" style="word-break: break-all;">—</div>
+          </div>
+          <div class="row">
+            <textarea id="textInput" rows="4" placeholder="選取元素後可編輯文字" disabled></textarea>
+          </div>
+          <div class="row">
+            <button id="applyTextBtn" disabled>套用文字</button>
+          </div>
+          <div class="row">
+            <input id="assetInput" type="file" accept="image/*,video/*" disabled />
+          </div>
+          <div class="row">
+            <button id="replaceAssetBtn" disabled>替換圖片/影片</button>
+          </div>
+        </div>
+
+        <div class="section">
+          <h3>輸出</h3>
+          <div class="row">
+            <button id="exportBtn" disabled>下載 ZIP</button>
+          </div>
+        </div>
+
+        <div class="section">
+          <div class="muted">純前端運行。預覽內嵌 iframe 由 Service Worker 提供虛擬檔案系統，修改會即時反映，匯出時將打包為完整前端檔案。</div>
+        </div>
+      </aside>
+      <main class="preview">
+        <iframe id="preview" sandbox="allow-scripts allow-same-origin"></iframe>
+      </main>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/file-saver@2.0.5/dist/FileSaver.min.js"></script>
+    <script type="module" src="./app.js"></script>
+  </body>
+</html>

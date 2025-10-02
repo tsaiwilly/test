@@ -12,6 +12,7 @@ const DATA_DIR = path.join(__dirname, '..', 'data');
 const UPLOADS_DIR = path.join(__dirname, '..', 'uploads');
 const PUBLIC_DIR = path.join(__dirname, '..', 'public');
 const EDITOR_DIR = path.join(PUBLIC_DIR, '__editor');
+const APP_DIR = path.join(PUBLIC_DIR, 'app');
 
 const OVERRIDES_PATH = path.join(DATA_DIR, 'overrides.json');
 
@@ -34,6 +35,7 @@ app.use((req, res, next) => {
 // Static serving for uploaded assets and editor assets
 app.use('/uploads', express.static(UPLOADS_DIR));
 app.use('/__editor', express.static(EDITOR_DIR));
+app.use('/app', express.static(APP_DIR));
 
 function readOverrides() {
   try {
